@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: TrainingSessionRepository::class)]
+#[ORM\UniqueConstraint(columns: ['title', 'starts_at'])]
 class TrainingSession
 {
 
