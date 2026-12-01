@@ -2,9 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\TrainingSession;
+use App\Repository\TrainingSessionRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/sessions', name: 'app_session')]
@@ -12,12 +13,19 @@ final class SessionController extends AbstractController
 {
 
     #[Route('/{page}', name: '', requirements: ['page' => '\d+'], defaults: ['page' => 1], methods: ['GET'])]
-    public function index(int $page): JsonResponse
+    public function index(int $page, TrainingSessionRepository $trainingSessionRepository): JsonResponse
     {
+        $trainingSessions = $trainingSessionRepository->findAll();
 
         return $this->json([
-            'message' => 'Welcome to your new controller!',
+            'items' => $trainingSessions,
             'page' => $page,
         ]);
+    }
+
+    #[Route('/detail/{id}', name: '_detail', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(TrainingSession $session): JsonResponse
+    {
+        return $this->json($session);
     }
 }
