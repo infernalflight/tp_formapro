@@ -20,7 +20,7 @@ final class SessionController extends AbstractController
         return $this->json([
             'items' => $trainingSessions,
             'page' => $page,
-        ]);
+        ], context: ['groups' => 'session:read']);
     }
 
     #[Route('/detail/{id}', name: '_detail', requirements: ['id' => '\d+'], methods: ['GET'])]

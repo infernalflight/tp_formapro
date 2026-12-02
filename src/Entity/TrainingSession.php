@@ -7,12 +7,17 @@ use App\Enum\SessionStatus;
 use App\Repository\TrainingSessionRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: TrainingSessionRepository::class)]
 #[ORM\UniqueConstraint(columns: ['title', 'starts_at'])]
 class TrainingSession
 {
-
+    public function __construct()
+    {
+        $this->companies = new ArrayCollection();
+    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -40,6 +45,16 @@ class TrainingSession
     #[ORM\Column(enumType: SessionStatus::class)]
     private SessionStatus $status = SessionStatus::Draft;
 
+    #[ORM\ManyToOne(inversedBy: 'sessions')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['session:read'])]
+    private ?Category $category = null;
+
+    /** @var Collection<int, Company> */
+    #[ORM\ManyToMany(targetEntity: Company::class, inversedBy: 'sessions')]
+    #[ORM\JoinTable(name: 'session_company')]
+    #[Groups(['session:read'])]
+    private Collection $companies;
 
     public function getId(): ?int
     {
@@ -102,5 +117,39 @@ class TrainingSession
         return $this;
     }
 
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
 
+    public function setCategory(Category $category): static
+    {
+        $this->category = $category;
+        return $this;
+    }
+
+    /** @return Collection<int, Company> */
+    public function getCompanies(): Collection
+    {
+        return $this->companies;
+    }
+
+    public function hasCompany(Company $company): bool
+    {
+        return $this->companies->contains($company);
+    }
+
+    public function addCompany(Company $company): static
+    {
+        if (!$this->companies->contains($company)) {
+            $this->companies->add($company);
+        }
+        return $this;
+    }
+
+    public function removeCompany(Company $company): static
+    {
+        $this->companies->removeElement($company);
+        return $this;
+    }
 }
