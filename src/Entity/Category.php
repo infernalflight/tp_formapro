@@ -22,6 +22,7 @@ class Category
 
     /** @var Collection<int, TrainingSession> */
     #[ORM\OneToMany(targetEntity: TrainingSession::class, mappedBy: 'category')]
+    #[Groups(['category:read'])]
     private Collection $sessions;
 
     public function __construct()

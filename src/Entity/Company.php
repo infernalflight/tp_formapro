@@ -28,8 +28,8 @@ class Company
 
 
     /** @var Collection<int, Employee> */
-    #[ORM\OneToMany(targetEntity: Employee::class, mappedBy: 'company', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[Groups(['company:read'])]
+    #[ORM\OneToMany(targetEntity: Employee::class, mappedBy: 'company', cascade: ['persist', 'remove'], orphanRemoval: true, fetch: 'EAGER')]
+    #[Groups(['company:read',  'session:read'])]
     private Collection $employees;
 
     /** @var Collection<int, TrainingSession> */

@@ -22,27 +22,28 @@ class TrainingSession
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['session:read', 'company:read'])]
+    #[Groups(['session:read', 'company:read', 'category:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 150)]
-    #[Groups(['session:read', 'company:read'])]
+    #[Groups(['session:read', 'company:read', 'category:read'])]
     private string $title = '';
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Groups(['session:read'])]
+    #[Groups(['session:read', 'category:read'])]
     private ?string $description = null;
 
     #[ORM\Column]
-    #[Groups(['session:read'])]
+    #[Groups(['session:read', 'category:read'])]
     private ?\DateTimeImmutable $startsAt = null;
 
     /** Nombre total de places (participants) */
     #[ORM\Column]
-    #[Groups(['session:read'])]
+    #[Groups(['session:read', 'category:read'])]
     private int $capacity = 12;
 
     #[ORM\Column(enumType: SessionStatus::class)]
+    #[Groups(['session:read', 'category:read'])]
     private SessionStatus $status = SessionStatus::Draft;
 
     #[ORM\ManyToOne(inversedBy: 'sessions')]

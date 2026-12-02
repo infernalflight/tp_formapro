@@ -14,11 +14,11 @@ class Employee
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    #[Groups(['company:read'])]
+    #[Groups(['company:read',  'session:read'])]
     private string $fullName = '';
 
     #[ORM\Column(length: 100, nullable: true)]
-    #[Groups(['company:read'])]
+    #[Groups(['company:read',  'session:read'])]
     private ?string $jobTitle = null;
 
     #[ORM\ManyToOne(inversedBy: 'employees')]
