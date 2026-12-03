@@ -153,4 +153,20 @@ class TrainingSession
         $this->companies->removeElement($company);
         return $this;
     }
+
+    #[Groups(['session:read'])]
+    public function getSeatsTaken(): int
+    {
+        $total = 0;
+        foreach ($this->companies as $company) {
+            $total += $company->getEmployees()->count();
+        }
+        return $total;
+    }
+
+    #[Groups(['session:read'])]
+    public function getSeatsLeft(): int
+    {
+        return max(0, $this->capacity - $this->getSeatsTaken());
+    }
 }
