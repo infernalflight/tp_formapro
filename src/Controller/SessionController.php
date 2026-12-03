@@ -32,11 +32,13 @@ final class SessionController extends AbstractController
     #[Route('/{page}', name: '', requirements: ['page' => '\d+'], defaults: ['page' => 1], methods: ['GET'])]
     public function index(int $page, TrainingSessionRepository $trainingSessionRepository, PaginatorInterface $paginator, #[MapQueryString] SessionFilterDto $filters): JsonResponse
     {
+        $limit = $this->getParameter('sessions_list_limit');
 
         //$trainingSessions = $trainingSessionRepository->findAllSessions();
 
-        $trainingSessions = $paginator->query($trainingSessionRepository->findAllSessions($filters))
-            ->perPage(2)
+        $trainingSessions = $paginator
+            ->query($trainingSessionRepository->findAllSessions($filters))
+            ->perPage($limit)
             ->throwOnOutOfRange()
             ->paginate();
 
